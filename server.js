@@ -5,19 +5,16 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/soma', (req, res) => {
+app.post('/login', (req, res) => {
     try {
-        const { soma: { numUm, numDois, numTres } } = req.body;
-        console.log(numUm, numDois, numTres);
+        const { login: { usuario, senha } } = req.body;
+        console.log(usuario, senha);
 
-        if (numUm == undefined || numUm == "" || isNaN(numUm) || numDois == undefined || numDois == "" || isNaN(numDois) || numTres == undefined || numTres == "" || isNaN(numTres)) {//verifica se os dados foram corretamente prrenchidos e se são ou não números
-            return res.status(400).send(`Campos obrigatórios não preenchidos!`);//retorna status 400
+        if(usuario != "anadiniz" || senha != 1234){//valida o usuário e senha digitados, se são compatíveis com as constantes
+           return res.status(400).send(`Usuário ou Senha inválidos!`); //retorna o erro de digitação da senha ou usuário
         }
 
-        const soma = numUm + numDois + numTres; //soma dos números
-
-
-        res.status(201).json({message:`O resultado da soma é ${soma}`}); //retorna a soma dos três números
+        res.status(201).json({message:`Login concluído com sucesso!`}); //retorna o sucesso do login
 
     } catch (error) {
 
