@@ -5,18 +5,28 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/mensagem', (req, res) => {
+app.post('/soma', (req, res) => {
     try {
-        const {mensagem:{nome, idade, time}} = req.body;
-        console.log(nome, idade, time);
-        res.status(201).json({message:`Olá ${nome}, você tem ${idade} anos e torce para o ${time}!`}); //retorna o nome, idade e time, determinados no json
+        const { soma: { numUm, numDois, numTres } } = req.body;
+        console.log(numUm, numDois, numTres);
+
+        if (numUm == undefined || numUm == "" || isNaN(numUm) || numDois == undefined || numDois == "" || isNaN(numDois) || numTres == undefined || numTres == "" || isNaN(numTres)) {//verifica se os dados foram corretamente prrenchidos e se são ou não números
+            return res.status(400).send(`Campos obrigatórios não preenchidos!`);//retorna status 400
+        }
+
+        const soma = numUm + numDois + numTres; //soma dos números
+
+
+        res.status(201).json({message:`O resultado da soma é ${soma}`}); //retorna a soma dos três números
+
     } catch (error) {
+
         console.error(`Erro:`, error);
-        res.status(500).json({errorMessage: error});//para erros
-        
+        res.status(500).json({ errorMessage: error });//status 500 para erros
+
     }
 })
-app.listen(PORT,() =>{
+app.listen(PORT, () => {
     console.log(`Servidor rodando em localhost:${PORT}`);
 
 })
